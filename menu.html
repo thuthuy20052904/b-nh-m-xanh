@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bánh Mì Xanh - Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__wrap">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand__name">Bánh Mì Xanh</div>
+          <div class="brand__slogan">Menu bánh mì</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link">Trang chủ</a>
+        <a href="menu.html" class="nav__link active">Menu</a>
+        <a href="info.html" class="nav__link">Giới thiệu</a>
+        <a href="checkout.html" class="nav__link">
+          Giỏ hàng <span id="cartCount" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Menu</h1>
+    <p class="muted">Chọn bánh + topping rồi bấm “Thêm vào giỏ”.</p>
+
+    <!-- Khu vực điều khiển tìm kiếm + lọc -->
+    <section class="controls card">
+      <!-- Comment cho giáo viên:
+           - searchText: tìm theo tên/mô tả
+           - filterType: lọc theo loại bánh
+      -->
+      <div class="controls__row">
+        <div class="controls__item">
+          <label for="searchInput">Tìm kiếm</label>
+          <input id="searchInput" type="text" placeholder="Ví dụ: chả lụa, đặc biệt..." />
+        </div>
+
+        <div class="controls__item">
+          <label for="typeSelect">Lọc theo loại</label>
+          <select id="typeSelect">
+            <option value="all">Tất cả</option>
+            <option value="thit">Bánh mì thịt</option>
+            <option value="trung">Bánh mì trứng</option>
+            <option value="ca">Bánh mì cá</option>
+            <option value="dacbiet">Đặc biệt</option>
+          </select>
+        </div>
+
+        <div class="controls__item controls__item--btn">
+          <button class="btn" id="clearBtn">Xoá lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh sách sản phẩm sẽ được render bằng JS -->
+    <section id="productList" class="grid3"></section>
+
+    <!-- Một bảng topping đơn giản (giá cộng thêm) -->
+    <section class="card">
+      <h2>Topping (cộng thêm)</h2>
+      <p class="muted">Khi chọn topping, giá sẽ cộng vào sản phẩm lúc thêm giỏ.</p>
+
+      <div class="topping-grid" id="toppingArea">
+        <!-- JS sẽ render topping -->
+      </div>
+    </section>
+
+    <div class="card">
+      <h2>Mẹo</h2>
+      <ul>
+        <li>Vào <b>Giỏ hàng</b> để tăng/giảm số lượng.</li>
+        <li>Mã giảm giá: <b>SINHVIEN</b> (-10%)</li>
+        <li>Mã freeship: <b>FREESHIP</b> (miễn ship)</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__wrap">
+      <div>© 2026 - Bánh Mì Xanh</div>
+      <div class="muted">Menu demo</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Render menu + topping
+    updateCartCount();
+    renderToppingOptions();
+    renderProducts();
+
+    // Bắt sự kiện tìm kiếm và lọc
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    document.getElementById('typeSelect').addEventListener('change', renderProducts);
+    document.getElementById('clearBtn').addEventListener('click', function () {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('typeSelect').value = 'all';
+      // Reset topping đã chọn luôn cho dễ
+      clearSelectedToppings();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

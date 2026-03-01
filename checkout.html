@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bánh Mì Xanh - Giỏ hàng</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__wrap">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand__name">Bánh Mì Xanh</div>
+          <div class="brand__slogan">Giỏ hàng</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link">Trang chủ</a>
+        <a href="menu.html" class="nav__link">Menu</a>
+        <a href="info.html" class="nav__link">Giới thiệu</a>
+        <a href="checkout.html" class="nav__link active">
+          Giỏ hàng <span id="cartCount" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Giỏ hàng</h1>
+    <p class="muted">Bạn có thể tăng/giảm số lượng, xoá món, nhập mã giảm giá.</p>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Danh sách món</h2>
+        <div id="cartList" class="cart-list"></div>
+
+        <div class="cart-actions">
+          <button class="btn btn--ghost" id="clearCartBtn">Xoá hết giỏ</button>
+          <a class="btn" href="menu.html">Mua thêm</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Thanh toán</h2>
+
+        <!-- Comment cho giáo viên:
+             - ship mặc định 15000
+             - mã SINHVIEN: giảm 10% tổng món
+             - mã FREESHIP: ship = 0
+        -->
+        <div class="field">
+          <label for="couponInput">Mã giảm giá / freeship</label>
+          <div class="row">
+            <input id="couponInput" type="text" placeholder="SINHVIEN hoặc FREESHIP" />
+            <button class="btn" id="applyCouponBtn">Áp dụng</button>
+          </div>
+          <div id="couponMsg" class="muted"></div>
+        </div>
+
+        <hr />
+
+        <div class="bill">
+          <div class="bill__row">
+            <span>Tạm tính</span>
+            <b id="subTotal">0đ</b>
+          </div>
+          <div class="bill__row">
+            <span>Giảm giá</span>
+            <b id="discount">0đ</b>
+          </div>
+          <div class="bill__row">
+            <span>Phí ship</span>
+            <b id="shipFee">0đ</b>
+          </div>
+          <div class="bill__row bill__total">
+            <span>Tổng cộng</span>
+            <b id="grandTotal">0đ</b>
+          </div>
+        </div>
+
+        <button class="btn btn--full" id="orderBtn">Đặt hàng (demo)</button>
+        <p class="muted small" id="orderNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__wrap">
+      <div>© 2026 - Bánh Mì Xanh</div>
+      <div class="muted">Checkout demo</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    updateCartCount();
+    renderCart();
+
+    document.getElementById('clearCartBtn').addEventListener('click', function () {
+      clearCart();
+      renderCart();
+      updateCartCount();
+    });
+
+    document.getElementById('applyCouponBtn').addEventListener('click', function () {
+      const code = document.getElementById('couponInput').value.trim();
+      applyCoupon(code); // lưu coupon vào localStorage
+      renderCart();      // render lại bill
+    });
+
+    document.getElementById('orderBtn').addEventListener('click', function () {
+      // Demo đặt hàng: chỉ hiện thông báo + xoá giỏ
+      const cart = getCart();
+      if (cart.items.length === 0) {
+        document.getElementById('orderNote').textContent = 'Giỏ hàng đang trống 😭';
+        return;
+      }
+
+      document.getElementById('orderNote').textContent =
+        'Đặt hàng thành công (demo). Cảm ơn bạn! ✅';
+
+      clearCart();
+      renderCart();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>

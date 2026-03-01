@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bánh Mì Xanh - Giới thiệu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__wrap">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand__name">Bánh Mì Xanh</div>
+          <div class="brand__slogan">Giới thiệu</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link">Trang chủ</a>
+        <a href="menu.html" class="nav__link">Menu</a>
+        <a href="info.html" class="nav__link active">Giới thiệu</a>
+        <a href="checkout.html" class="nav__link">
+          Giỏ hàng <span id="cartCount" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Giới thiệu Bánh Mì Xanh</h1>
+
+    <section class="card">
+      <h2>Vì sao gọi là “Xanh”?</h2>
+      <p>
+        Vì tụi mình ưu tiên rau tươi, dưa leo, đồ chua… ăn đỡ ngán và hợp “team healthy”
+        (nhưng vẫn có pate + thịt cho đủ chất 😄).
+      </p>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Thông tin cửa hàng (demo)</h2>
+        <ul>
+          <li>Giờ mở cửa: 06:00 - 22:00</li>
+          <li>Khu vực: gần trường / ký túc xá</li>
+          <li>Hotline: 0900 000 000</li>
+        </ul>
+        <a class="btn" href="menu.html">Order ngay</a>
+      </div>
+
+      <div class="card">
+        <h2>Cam kết</h2>
+        <ul>
+          <li>Giá sinh viên</li>
+          <li>Đóng gói sạch sẽ</li>
+          <li>Cho phép tuỳ chọn topping</li>
+        </ul>
+        <p class="muted small">
+          *Trang này là giới thiệu theo yêu cầu đề: “có trang giới thiệu bánh mì”.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__wrap">
+      <div>© 2026 - Bánh Mì Xanh</div>
+      <div class="muted">Info page</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    updateCartCount();
+  </script>
+</body>
+</html>

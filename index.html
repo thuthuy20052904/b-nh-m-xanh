@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bánh Mì Xanh - Trang chủ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header dùng chung -->
+  <header class="header">
+    <div class="container header__wrap">
+      <a class="brand" href="index.html">
+        <!-- logo.png là tùy chọn -->
+        <img class="brand__logo" src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand__name">Bánh Mì Xanh</div>
+          <div class="brand__slogan">Ngon - Rẻ - Dễ order</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link active">Trang chủ</a>
+        <a href="menu.html" class="nav__link">Menu</a>
+        <a href="info.html" class="nav__link">Giới thiệu</a>
+        <a href="checkout.html" class="nav__link">
+          Giỏ hàng <span id="cartCount" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__wrap">
+      <div class="hero__text">
+        <h1>Bánh mì sinh viên, ăn là mê 😋</h1>
+        <p>
+          Web demo bán bánh mì: có <b>topping</b>, <b>giỏ hàng</b>, <b>tìm kiếm</b>,
+          <b>lọc theo loại</b>, <b>tăng/giảm số lượng</b>, <b>mã giảm giá / freeship</b>.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="menu.html">Xem menu</a>
+          <a class="btn btn--ghost" href="info.html">Giới thiệu</a>
+        </div>
+
+        <div class="note">
+        
+          <!-- Mục tiêu: dùng localStorage để lưu giỏ hàng -->
+          <small>
+
+          </small>
+        </div>
+      </div>
+
+      <div class="hero__image">
+        <img src="images/hero.jpg" alt="Bánh mì" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Một ít “điểm nổi bật” cho giống web bán hàng -->
+  <section class="features">
+    <div class="container grid3">
+      <div class="card">
+        <h3>Nguyên liệu sạch</h3>
+        <p>Rau tươi, đồ chua tự làm, pate thơm.</p>
+      </div>
+      <div class="card">
+        <h3>Giao nhanh</h3>
+        <p>Trong khu vực gần trường: ~15-25 phút.</p>
+      </div>
+      <div class="card">
+        <h3>Ưu đãi</h3>
+        <p>Nhập mã <b>SINHVIEN</b> giảm 10% hoặc <b>FREESHIP</b> miễn ship.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__wrap">
+      <div>© 2026 - Bánh Mì Xanh</div>
+      <div class="muted"></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Cập nhật badge giỏ hàng ngay khi vào trang
+    updateCartCount();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bánh Mì Xanh - Trang chủ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header dùng chung -->
+  <header class="header">
+    <div class="container header__wrap">
+      <a class="brand" href="index.html">
+     
+        <img class="brand__logo" src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand__name">Bánh Mì Xanh</div>
+          <div class="brand__slogan">Ngon - Rẻ - Dễ order</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link active">Trang chủ</a>
+        <a href="menu.html" class="nav__link">Menu</a>
+        <a href="info.html" class="nav__link">Giới thiệu</a>
+        <a href="checkout.html" class="nav__link">
+          Giỏ hàng <span id="cartCount" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__wrap">
+      <div class="hero__text">
+        <h1>Bánh mì sinh viên, ăn là mê 😋</h1>
+        <p>
+          Web  bán bánh mì: có <b>topping</b>, <b>giỏ hàng</b>, <b>tìm kiếm</b>,
+          <b>lọc theo loại</b>, <b>tăng/giảm số lượng</b>, <b>mã giảm giá / freeship</b>.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="menu.html">Xem menu</a>
+          <a class="btn btn--ghost" href="info.html">Giới thiệu</a>
+        </div>
+
+        <div class="note">
+      
+          
+          <small>
+
+          </small>
+        </div>
+      </div>
+
+      <div class="hero__image">
+        <img src="images/hero.jpg" alt="Bánh mì" />
+      </div>
+    </div>
+  </section>
+
+
+  <section class="features">
+    <div class="container grid3">
+      <div class="card">
+        <h3>Nguyên liệu sạch</h3>
+        <p>Rau tươi, đồ chua tự làm, pate thơm.</p>
+      </div>
+      <div class="card">
+        <h3>Giao nhanh</h3>
+        <p>Trong khu vực gần trường: ~15-25 phút.</p>
+      </div>
+      <div class="card">
+        <h3>Ưu đãi</h3>
+        <p>Nhập mã <b>SINHVIEN</b> giảm 10% hoặc <b>FREESHIP</b> miễn ship.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__wrap">
+      <div>© 2026 - Bánh Mì Xanh</div>
+      <div class="muted">
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Cập nhật badge giỏ hàng ngay khi vào trang
+    updateCartCount();
+  </script>
+</body>
+</html>
